@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import Background from './components/Background/Background';
 import Navbar from './components/Navbar/Navbar';
 import Footer from './components/Footer/Footer';
@@ -7,13 +7,13 @@ import './styles/components.css';
 import './styles/cursor.css';
 import { initCursor } from './utils/cursor';
 
-// Lazy load sections for better performance
-const Hero = lazy(() => import('./sections/Hero/Hero'));
-const About = lazy(() => import('./sections/About/About'));
-const Projects = lazy(() => import('./sections/Projects/Projects'));
-const Skills = lazy(() => import('./sections/Skills/Skills'));
-const Experience = lazy(() => import('./sections/Experience/Experience'));
-const Contact = lazy(() => import('./sections/Contact/Contact'));
+// Statically import all sections for immediate loading
+import Hero from './sections/Hero/Hero';
+import About from './sections/About/About';
+import Projects from './sections/Projects/Projects';
+import Skills from './sections/Skills/Skills';
+import Experience from './sections/Experience/Experience';
+import Contact from './sections/Contact/Contact';
 
 function App() {
   useEffect(() => {
@@ -38,14 +38,12 @@ function App() {
         <Navbar />
         
         <main>
-          <Suspense fallback={<div className="section-loader" />}>
-            <Hero />
-            <About />
-            <Projects />
-            <Skills />
-            <Experience />
-            <Contact />
-          </Suspense>
+          <Hero />
+          <About />
+          <Projects />
+          <Skills />
+          <Experience />
+          <Contact />
         </main>
 
         <Footer />

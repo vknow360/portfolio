@@ -59,7 +59,7 @@ export default function Contact() {
     const mailtoBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
 
     // Change this to your actual email
-    const myEmail = 'contact@example.com';
+    const myEmail = 'sunnygupta.tech@gmail.com';
 
     window.location.href = `mailto:${myEmail}?subject=${mailtoSubject}&body=${mailtoBody}`;
   };
@@ -82,10 +82,10 @@ export default function Contact() {
               </p>
 
               <div className={styles.socialLinks}>
-                <a href="https://github.com/sunny-kumar-gupta" target="_blank" rel="noreferrer" className="interactive">
+                <a href="https://github.com/vknow360" target="_blank" rel="noreferrer" className="interactive">
                   <Github /> GitHub
                 </a>
-                <a href="https://linkedin.com/in/sunny-kumar-gupta" target="_blank" rel="noreferrer" className="interactive">
+                <a href="https://linkedin.com/in/vknow360" target="_blank" rel="noreferrer" className="interactive">
                   <Linkedin /> LinkedIn
                 </a>
               </div>
