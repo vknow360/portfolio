@@ -1,0 +1,44 @@
+:root {
+  /* Cosmic Dark Palette */
+  --bg-void: #0a0a0f;
+  --bg-nebula: #12121f;
+  
+  --accent-primary: #7c5bf5;   /* cosmic purple */
+  --accent-secondary: #00d4ff; /* electric cyan */
+  --accent-glow: #ff6b9d;      /* nebula pink */
+  
+  --text-primary: #e8e6f0;
+  --text-secondary: #8b87a0;
+  
+  --surface-glass: rgba(20, 20, 40, 0.6);
+  --surface-border: rgba(124, 91, 245, 0.2);
+  --surface-hover: rgba(124, 91, 245, 0.1);
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+  
+  /* Easing */
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s var(--ease-smooth);
+}
+
+[data-theme='light'] {
+  --bg-void: #f5f5f7;
+  --bg-nebula: #e5e5ea;
+  
+  --text-primary: #1c1c1e;
+  --text-secondary: #636366;
+  
+  --surface-glass: rgba(255, 255, 255, 0.7);
+  --surface-border: rgba(124, 91, 245, 0.3);
+  --surface-hover: rgba(124, 91, 245, 0.05);
+}

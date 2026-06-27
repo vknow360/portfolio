@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sunny Kumar Gupta | Portfolio</title>
+    <meta name="description" content="3D Cosmic Portfolio of Sunny Kumar Gupta - Software Developer" />
+    
+    <!-- Open Graph tags -->
+    <meta property="og:title" content="Sunny Kumar Gupta | Portfolio" />
+    <meta property="og:description" content="Software Developer specializing in full-stack web and mobile apps." />
+    <meta property="og:type" content="website" />
+    
+    <!-- Preconnect Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- Inline styles for preloader to show before React loads -->
+    <style>
+      #initial-loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: #0a0a0f;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 99999;
+        transition: opacity 0.5s ease-out;
+      }
+      .loader-ring {
+        width: 60px;
+        height: 60px;
+        border: 3px solid rgba(124, 91, 245, 0.2);
+        border-top-color: #00d4ff;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      .loader-text {
+        margin-top: 20px;
+        color: #e8e6f0;
+        font-family: 'Space Grotesk', system-ui, sans-serif;
+        font-size: 14px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="initial-loader">
+      <div class="loader-ring"></div>
+      <div class="loader-text">Loading Universe</div>
+    </div>
+    
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    
+    <!-- Initial Loader Removal Script -->
+    <script>
+      window.addEventListener('load', () => {
+        // Fallback removal if React takes too long to take over the loader
+        setTimeout(() => {
+          const loader = document.getElementById('initial-loader');
+          if (loader) {
+            loader.style.opacity = '0';
+            setTimeout(() => loader.remove(), 500);
+          }
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,144 @@
+.experience {
+  min-height: 100vh;
+  padding: 8rem 2rem;
+  position: relative;
+  z-index: 10;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.timeline {
+  position: relative;
+  padding: 2rem 0;
+}
+
+/* Central line background */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Animated glow line */
+.line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent-primary), var(--accent-secondary));
+  box-shadow: 0 0 12px var(--accent-primary);
+  z-index: 1;
+}
+
+.timelineItem {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 50%;
+  position: relative;
+  margin-bottom: 3rem;
+}
+
+.timelineItem.right {
+  justify-content: flex-start;
+  padding-right: 0;
+  padding-left: 50%;
+}
+
+.node {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg-void);
+  border: 3px solid var(--accent-secondary);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.4);
+  z-index: 2;
+}
+
+.card {
+  width: 90%;
+  position: relative;
+}
+
+.timelineItem.left .card {
+  margin-right: 2rem;
+}
+
+.timelineItem.right .card {
+  margin-left: 2rem;
+}
+
+.duration {
+  display: inline-block;
+  padding: 0.25rem 0.85rem;
+  background: rgba(124, 91, 245, 0.15);
+  color: var(--accent-secondary);
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.5px;
+}
+
+.role {
+  font-size: 1.35rem;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+  text-shadow: none;
+}
+
+.organization {
+  font-size: 1rem;
+  color: var(--accent-primary);
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.description {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+  .timeline::before, .line {
+    left: 20px;
+  }
+  
+  .timelineItem, .timelineItem.right {
+    justify-content: flex-start;
+    padding-left: 50px;
+    padding-right: 0;
+  }
+  
+  .node {
+    left: 20px;
+  }
+  
+  .card {
+    width: 100%;
+  }
+  
+  .timelineItem.left .card,
+  .timelineItem.right .card {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
